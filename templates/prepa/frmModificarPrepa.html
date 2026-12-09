@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Modificar Prepa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h2>Modificar Prepa</h2>
+
+    {% with mensajes = get_flashed_messages() %}
+        {% for m in mensajes %}
+            <p class="danger">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/Prepa/frmModificarPrepa" method="GET">
+        <label>Clave:</label>
+        <input type="text" name="cvePre" maxlength="9">
+        <input type="submit" value="Buscar">
+    </form>
+
+    <!-- Solo se muestra si encontro la prepa; la clave va en readonly porque no se puede cambiar -->
+    {% if prepa %}
+        <hr>
+        <form action="/modificar_prepa" method="POST">
+            <label>Clave:</label>
+            <input type="text" name="cvePre" value="{{ prepa[0] }}" readonly>
+            <br><br>
+
+            <label>Nombre:</label>
+            <input type="text" name="nomPre" maxlength="100" value="{{ prepa[1] }}">
+            <br><br>
+
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" maxlength="10" value="{{ prepa[2] }}">
+            <br><br>
+
+            <input type="submit" value="Guardar cambios">
+            <a class="boton boton-gris" href="/Prepa/frmListarPrepa">Cancelar</a>
+        </form>
+    {% endif %}
+</body>
+</html>

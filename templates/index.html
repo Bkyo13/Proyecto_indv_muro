@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Control de Prepas</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial, sans-serif;
+        }
+
+        header{
+            background:#1e3a8a;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        header h2{
+            margin:0;
+            font-size:16px;
+            font-weight:normal;
+        }
+
+        nav{
+            background:#374151;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        iframe{
+            width:100%;
+            height:500px;
+            border:none;
+        }
+
+        footer{
+            background:#1e3a8a;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Control de Prepas</h1>
+        <h2>Bienvenido {{ usuario }}</h2>
+    </header>
+
+    <!-- target="contenido" hace que las paginas se abran dentro del iframe -->
+    <nav>
+        <a href="/Prepa/frmListarPrepa" target="contenido">Consultar</a>
+        <a href="/Prepa/frmAgregarPrepa" target="contenido">Registrar</a>
+        <a href="/Prepa/frmModificarPrepa" target="contenido">Modificar</a>
+        <a href="/Prepa/frmEliminarPrepa" target="contenido">Eliminar</a>
+        <a href="/logout">Cerrar Sesión</a>
+    </nav>
+
+    <main>
+        <!-- Contenido de cada página -->
+        <iframe name="contenido" src="/Prepa/frmListarPrepa"></iframe>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Control de Prepas</p>
+    </footer>
+
+</body>
+</html>

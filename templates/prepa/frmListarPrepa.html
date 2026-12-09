@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Consultar Prepas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h2>Consultar Prepas</h2>
+
+    <form action="/Prepa/frmListarPrepa" method="GET">
+        <input type="text" name="buscar" value="{{ buscar }}" placeholder="Buscar por nombre">
+        <input type="submit" value="Buscar">
+        {% if buscar %}
+            <a class="boton boton-gris" href="/Prepa/frmListarPrepa">Ver todas</a>
+        {% endif %}
+    </form>
+
+    {% if prepas %}
+        <table>
+            <tr>
+                <th>Clave</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+            </tr>
+            {% for prepa in prepas %}
+            <tr>
+                <td>{{ prepa[0] }}</td>
+                <td>{{ prepa[1] }}</td>
+                <td>{{ prepa[2] }}</td>
+                <td>
+                    <a href="/Prepa/frmModificarPrepa?cvePre={{ prepa[0] }}">Modificar</a>
+                    <a href="/Prepa/frmEliminarPrepa?cvePre={{ prepa[0] }}">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% elif buscar %}
+        <p class="warning">No se encontraron resultados para "{{ buscar }}".</p>
+    {% else %}
+        <p class="warning">No hay prepas registradas.</p>
+        <a class="boton" href="/Prepa/frmAgregarPrepa">Registrar prepa</a>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Eliminar Prepa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h2>Eliminar Prepa</h2>
+
+    {% with mensajes = get_flashed_messages() %}
+        {% for m in mensajes %}
+            <p class="danger">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if mensaje %}
+        <p class="{{ 'success' if 'exitosamente' in mensaje else 'danger' }}">{{ mensaje }}</p>
+    {% endif %}
+
+    <form action="/Prepa/frmEliminarPrepa" method="GET">
+        <label>Clave:</label>
+        <input type="text" name="cvePre" maxlength="9">
+        <input type="submit" value="Buscar">
+    </form>
+
+    <!-- Se muestran los datos para confirmar antes de borrar -->
+    {% if prepa %}
+        <hr>
+        <p><b>Clave:</b> {{ prepa[0] }}</p>
+        <p><b>Nombre:</b> {{ prepa[1] }}</p>
+        <p><b>Teléfono:</b> {{ prepa[2] }}</p>
+
+        <p class="warning">¿Deseas eliminar esta prepa?</p>
+
+        <form action="/eliminar_prepa" method="POST">
+            <input type="hidden" name="cvePre" value="{{ prepa[0] }}">
+            <input type="submit" class="boton-rojo" value="Sí, eliminar">
+            <a class="boton boton-gris" href="/Prepa/frmListarPrepa">No, regresar</a>
+        </form>
+    {% endif %}
+</body>
+</html>

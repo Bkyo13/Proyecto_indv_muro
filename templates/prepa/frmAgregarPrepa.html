@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Registrar Prepa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <h2>Registrar Prepa</h2>
+
+    <!-- Mensajes de error que se mandan con flash() -->
+    {% with mensajes = get_flashed_messages() %}
+        {% for m in mensajes %}
+            <p class="danger">{{ m }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if mensaje %}
+        <p class="success">{{ mensaje }}</p>
+    {% endif %}
+
+    <form action="/guardar_prepa" method="POST">
+        <label>Clave:</label>
+        <input type="text" name="cvePre" maxlength="9">
+        <br><br>
+
+        <label>Nombre:</label>
+        <input type="text" name="nomPre" maxlength="100">
+        <br><br>
+
+        <label>Teléfono:</label>
+        <input type="text" name="telefono" maxlength="10">
+        <br><br>
+
+        <input type="submit" value="Guardar">
+        <a class="boton boton-gris" href="/Prepa/frmListarPrepa">Cancelar</a>
+    </form>
+</body>
+</html>
